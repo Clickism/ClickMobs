@@ -1,3 +1,2 @@
-- Added 26.2 support
-- Fixed: Can't place a mob from the off-hand
-- Bumped Configured version to 0.3.2.
+- Added 26.4 support.
+- Added textures for Frostbite mob.

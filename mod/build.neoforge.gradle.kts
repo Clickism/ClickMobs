@@ -13,16 +13,15 @@ repositories {
     mavenLocal()
 }
 
-val minConfiguredVersion = "0.3"
-val configuredVersion = "0.3.2"
+val minConfiguredVersion = "0.4"
+val configuredVersion = "0.4"
 
 dependencies {
     // Configured
     listOf(
         "de.clickism:configured-core:${configuredVersion}",
         "de.clickism:configured-yaml:${configuredVersion}",
-        "de.clickism:configured-json:${configuredVersion}",
-        "de.clickism:configured-neoforge-command-adapter:${configuredVersion}"
+        "de.clickism:configured-json:${configuredVersion}"
     ).forEach {
         jarJar(implementation(it) { isChanging = true }) {
             version {
@@ -30,6 +29,9 @@ dependencies {
             }
         }
     }
+    jarJar(implementation("de.clickism:configured-command-adapter:${configuredVersion}+1.21.1-neoforge") {
+        isChanging = true
+    })
     // Configured Dependency
     jarJar(implementation("org.yaml:snakeyaml:2.0")!!)
 }

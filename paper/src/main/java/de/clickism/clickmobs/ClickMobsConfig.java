@@ -58,8 +58,7 @@ public interface ClickMobsConfig {
                             """);
 
     ConfigOption<List<String>> WHITELISTED_MOBS =
-            CONFIG.option("whitelisted_mobs", List.of("cow", "pig", "sheep"))
-                    .listOf(String.class)
+            CONFIG.listOption("whitelisted_mobs", String.class, List.of("cow", "pig", "sheep"))
                     .header("""
                             ---------------------------------------------------------
                             In the following section you can whitelist/blacklist mobs.
@@ -93,15 +92,13 @@ public interface ClickMobsConfig {
                             """);
 
     ConfigOption<List<String>> BLACKLISTED_MOBS =
-            CONFIG.option("blacklisted_mobs", List.of("?hostile", "wither", "ender_dragon"))
-                    .listOf(String.class)
+            CONFIG.listOption("blacklisted_mobs", String.class, List.of("?hostile", "wither", "ender_dragon"))
                     .description("""
                             Mobs that are not allowed to be picked up.
                             """);
 
     ConfigOption<List<String>> BLACKLISTED_ITEMS_IN_HAND =
-            CONFIG.option("blacklisted_items_in_hand", List.of("lead", "saddle"))
-                    .listOf(String.class)
+            CONFIG.listOption("blacklisted_items_in_hand", String.class, List.of("lead", "saddle"))
                     .description("""
                             Items that prevent picking up mobs when held in hand.
                             Use the item names (material names) of the items.
@@ -114,8 +111,7 @@ public interface ClickMobsConfig {
                             """);
 
     ConfigOption<Map<String, Integer>> CUSTOM_MODEL_DATA =
-            CONFIG.option("custom_model_data", Map.of("creeper", 0, "skeleton", 0))
-                    .mapOf(String.class, Integer.class)
+            CONFIG.mapOption("custom_model_data", String.class, Integer.class, Map.of("creeper", 0, "skeleton", 0))
                     .description("""
                             Set a custom model data for the picked up mobs.
                             This is useful for resource packs that want to change the model/texture of picked up mobs.

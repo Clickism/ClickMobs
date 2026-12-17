@@ -136,6 +136,11 @@ public class MobTextures {
             Map.entry(EntityTypes.COPPER_GOLEM, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTllMjRlOTRkYmU0MmUyMzBkODMyOTNhNzdkNjFmZjcxMDFhOGM2OGFiNjhiYmM2YTkzZjk2MzBmYjJmZGI0In19fQ=="),
             Map.entry(EntityTypes.CAMEL_HUSK, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2JkN2E5MmE2ZjY3Yjc1MDBkMTZjNGUxMmYyODA1OGVjMjg1OTMxMTU1NmJhMDNiZTJkMWY1ODExNzBmMmRiNiJ9fX0=")
             //?}
+            //? if >=26.4 {
+            ,Map.entry(EntityTypes.FROSTBITE,
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWFkYWZlNDMwMjIxNzc0OWE4NWMyOTc1NTgwNGRhYTYyYzA4MWYyZWM3M2IyOTIzZmZlOWNkMTZhODc4MTI0MCJ9fX0="
+            )
+            //?}
     );
     //~}
 

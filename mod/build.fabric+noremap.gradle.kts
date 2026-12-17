@@ -1,5 +1,5 @@
 plugins {
-	id("net.fabricmc.fabric-loom") version "1.15-SNAPSHOT"
+	id("net.fabricmc.fabric-loom") version "1.19.7"
 	id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
 val modVersion = property("mod.version").toString()
@@ -18,7 +18,12 @@ repositories {
 	mavenLocal()
 }
 
-val configuredVersion = "0.3.2"
+val configuredVersion = "0.4"
+val commandAdapterVersion = if (stonecutter.eval(minecraftVersion, ">=26.4")) {
+	"${configuredVersion}+26.4-fabric"
+} else {
+	"${configuredVersion}+26.1-fabric"
+}
 
 dependencies {
 	minecraft("com.mojang:minecraft:${minecraftVersion}")
@@ -28,7 +33,7 @@ dependencies {
 	implementation(include("de.clickism:configured-core:${configuredVersion}")!!)
 	implementation(include("de.clickism:configured-yaml:${configuredVersion}")!!)
 	implementation(include("de.clickism:configured-json:${configuredVersion}")!!)
-	implementation(include("de.clickism:configured-fabric-noremap-command-adapter:${configuredVersion}")!!)
+	implementation(include("de.clickism:configured-command-adapter:${commandAdapterVersion}")!!)
 	// Configured Dependency
 	implementation(include("org.yaml:snakeyaml:2.0")!!)
 }

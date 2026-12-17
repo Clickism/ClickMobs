@@ -12,7 +12,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+//? if >=26.4 {
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import java.util.List;
+//?} else {
+/*import net.minecraft.core.dispenser.DispenseItemBehavior;
+*///?}
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerLevel;
@@ -38,7 +44,40 @@ public abstract class DispenserBlockMixin extends BaseEntityBlock {
         super(settings);
     }
 
+    //? if >=26.4 {
     @Inject(
+            method = "getDispenseMethods",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    protected void getBehaviorForItem(
+            ServerLevel world,
+            ItemStack itemStack,
+            CallbackInfoReturnable<List<DispenseBehavior>> cir
+    ) {
+        if (!PickupHandler.isMob(itemStack)) return;
+        if (!ENABLE_DISPENSERS.get()) return;
+        cir.setReturnValue(List.of(new DispenseBehavior() {
+            @Override
+            public DispenseResult execute(BlockSource pointer, ItemStack stack) {
+                Direction direction = state(pointer).getValue(DispenserBlock.FACING);
+                BlockPos blockPos = pos(pointer).relative(direction);
+                Entity entity = PickupHandler.readEntityFromItemStack(world, stack);
+                if (entity == null) return DispenseResult.failure();
+                VersionHelper.moveEntity(entity, blockPos);
+                world.addFreshEntity(entity);
+                stack.shrink(1);
+                return DispenseResult.success(stack);
+            }
+
+            @Override
+            public MapCodec<? extends DispenseBehavior> codec() {
+                throw new UnsupportedOperationException("ClickMobs dispense behavior is not serializable");
+            }
+        }));
+    }
+    //?} else {
+    /*@Inject(
             method = "getDispenseMethod",
             at = @At("HEAD"),
             cancellable = true
@@ -64,6 +103,7 @@ public abstract class DispenserBlockMixin extends BaseEntityBlock {
             return stack;
         });
     }
+    *///?}
     
     private static ServerLevel world(BlockSource pointer) {
         //? if >=1.21.1 {

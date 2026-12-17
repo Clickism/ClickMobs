@@ -30,8 +30,7 @@ public interface ClickMobsConfig {
                             """);
 
     ConfigOption<List<String>> WHITELISTED_MOBS =
-            CONFIG.option("whitelisted_mobs", List.of("cow", "pig", "sheep"))
-                    .listOf(String.class)
+            CONFIG.listOption("whitelisted_mobs", String.class, List.of("cow", "pig", "sheep"))
                     .header("""
                             ---------------------------------------------------------
                             In the following section you can whitelist/blacklist mobs.
@@ -65,8 +64,7 @@ public interface ClickMobsConfig {
                             """);
 
     ConfigOption<List<String>> BLACKLISTED_MOBS =
-            CONFIG.option("blacklisted_mobs", List.of("?hostile", "wither", "ender_dragon"))
-                    .listOf(String.class)
+            CONFIG.listOption("blacklisted_mobs", String.class, List.of("?hostile", "wither", "ender_dragon"))
                     .description("""
                             Mobs that are not allowed to be picked up.
                             """);
@@ -78,8 +76,7 @@ public interface ClickMobsConfig {
                             """);
 
     ConfigOption<List<String>> BLACKLISTED_ITEMS_IN_HAND =
-            CONFIG.option("blacklisted_items_in_hand", List.of("lead", "saddle"))
-                    .listOf(String.class)
+            CONFIG.listOption("blacklisted_items_in_hand", String.class, List.of("lead", "saddle"))
                     .description("""
                             Items that prevent picking up mobs when held in hand.
                             Use the (full) item identifiers of the items.

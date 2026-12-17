@@ -17,7 +17,12 @@ import net.minecraft.world.entity.vehicle.*;
 import net.minecraft.world.entity.vehicle.boat.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.sounds.SoundEvents;
+//? if >=26.4 {
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.sounds.SoundEvents;
+*///?}
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.EntityHitResult;
@@ -51,11 +56,19 @@ public class PlaceMobInVehicleListener {
         VersionHelper.moveEntity(entity, pos);
         itemStack.shrink(1);
         entity.startRiding(vehicle);
-        if (vehicle instanceof Boat) {
+        //? if >=26.4 {
+        var soundSetKey = (vehicle instanceof Boat) ? BlockSoundSets.WOOD : BlockSoundSets.METAL;
+        world.registryAccess().lookupOrThrow(Registries.BLOCK_SOUND_SET)
+                .get(soundSetKey)
+                .flatMap(holder -> holder.value().breakSound())
+                .ifPresent(sound -> VersionHelper.playSound(player, sound.value(), SoundSource.MASTER, 1, .5f));
+        //?} else {
+        /*if (vehicle instanceof Boat) {
             VersionHelper.playSound(player, SoundEvents.WOOD_BREAK, SoundSource.MASTER, 1, .5f);
         } else {
             VersionHelper.playSound(player, SoundEvents.METAL_BREAK, SoundSource.MASTER, 1, .5f);
         }
+        *///?}
         return InteractionResult.CONSUME;
     }
 
